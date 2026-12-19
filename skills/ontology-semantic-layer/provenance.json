@@ -1,0 +1,550 @@
+{
+  "schema_version": 2,
+  "skill_name": "ontology-semantic-layer",
+  "title": "Ontology & Semantic Layer Design (RDF, RDFS, OWL, SHACL)",
+  "description": "Design, encode, validate, and ground AI agents on a shared ontology and semantic layer using RDF triples/IRIs, RDFS hierarchies and domain/range, OWL axioms (disjoint, inverse, transitive, functional, sameAs caveats), SHACL shapes, and deterministic SQL mappings. Use when designing a business ontology, building a knowledge graph or semantic layer, writing RDF/RDFS/OWL/SHACL Turtle, debugging owl:sameAs merges, or grounding LLM agents with auditable provenance receipts.",
+  "license": null,
+  "compatibility": "Conceptual and specification workflow for W3C standards (RDF, RDFS, SPARQL, OWL, SHACL) and SQL mappings. Executing queries, reasoning, or validation requires a compatible RDF/SPARQL/OWL/SHACL engine (not installed in the source video).",
+  "overview": "Build a formal, shared semantic layer that pairs probabilistic LLM agents with symbolic rules and data validation (neurosymbolic AI). This workflow distills the exact modeling method, W3C stack (RDF, RDFS, OWL, SHACL), and 5-step agent grounding loop demonstrated in **Ontologies 101: RDF, OWL, SHACL and the semantic layer** (`39:10`, slides/talk with guest commentary from Steve Ash and R.V. Guha).\n\nCore formula (Tom Gruber + Borst): an ontology is a **formal, explicit specification of a shared conceptualization** — written down clearly enough that both people and machines agree on what words mean. Reserve a full semantic layer for multi-agent or enterprise settings with shared, ambiguous terms (e.g., two systems defining `delivered` differently); for a single agent and narrow question set, a renamed column, database view, tool, or markdown skill may suffice (`[t=35:50]`).",
+  "genre": "slides",
+  "source": {
+    "original": "https://youtu.be/lbFjTa9NO3A?si=S6XcjSFKONceam2W",
+    "title": "Ontologies 101: RDF, OWL, SHACL and the semantic layer",
+    "duration_secs": 2350.0,
+    "sha256": "c1d0e418432051dea0e036d1fd9cf3e42bbaaf69350625b97da8ccd1a9be9ba3"
+  },
+  "steps": [
+    {
+      "id": "01-define-competency-questions",
+      "goal": "Frame the ontology around concrete questions the agent must answer and pinpoint ambiguous terms",
+      "actions": "1. Write down the concrete question(s) your system must answer first — e.g., `\"{domain-question}\"` (`[t=16:11]`). If the ontology cannot answer real questions, it is just a drawing.\n2. Audit every key term in those questions and the policies behind them for ambiguity across systems or teams (e.g., `\"{ambiguous-term}\"` means left the building in the warehouse system vs. arrived at the doorstep in the courier system; `revenue` means different things to different departments; `30 days` could count from ordered, shipped, or delivered date).\n3. Confirm whether a full semantic layer is warranted: if you have one agent and a small fixed set of questions, consider renaming a column, writing a database view, building a focused tool, or writing markdown instructions first. Introduce a shared ontology/semantic layer when multiple agents, teams, or systems share the same data and ambiguous definitions (`[t=35:50]`).",
+      "success_criteria": "A written list of target questions and disambiguated term definitions (including which system's date or sense is authoritative) exists before modeling begins.",
+      "confidence": "high",
+      "caveats": "Never rely on an LLM to guess which sense of a business term applies; meaning must be agreed on and written down explicitly (`[t=02:37]`, `[t=36:21]`).",
+      "evidence": [
+        {
+          "timestamp_secs": 985.0,
+          "frame": "frames/shot197.jpg",
+          "quote": "it helps to start with the questions our system has to answer... Ours is easy, can I still return this?",
+          "source": null
+        },
+        {
+          "timestamp_secs": 152.0,
+          "frame": "frames/shot178.jpg",
+          "quote": "warehouse might call it delivered when it leaves the building. The courier calls it delivered when it's on your doorstep.",
+          "source": null
+        }
+      ],
+      "scripts": [],
+      "variants": [],
+      "preconditions": [
+        "A domain problem exists where an AI agent or multiple teams must answer questions over business data."
+      ],
+      "parameters": [
+        {
+          "name": "domain-question",
+          "description": "The primary question the agent or system must answer.",
+          "example": "Can I still return this?"
+        },
+        {
+          "name": "ambiguous-term",
+          "description": "A domain word whose meaning varies across systems or teams.",
+          "example": "delivered"
+        }
+      ],
+      "postcondition": null,
+      "checks": [],
+      "failure_notes": [],
+      "usage_count": 0,
+      "verdict": {
+        "outcome": "unverifiable",
+        "detail": "Purely conceptual/design step with no shipped scripts, no executable named in Actions backticks, and no observable machine postcondition.",
+        "repairs": []
+      }
+    },
+    {
+      "id": "02-model-graph-hybrid",
+      "goal": "Draft classes, properties, rules, and data-source links using both top-down and bottom-up passes",
+      "actions": "1. Define the graph primitives (model = ontology; model + real instances = knowledge graph):\n   - **Classes** (kinds of things): e.g., `Customer`, `Order`, `Product`, `Gift card`, and taxonomy chain `Jacket` → `Outerwear` → `Clothing` → `Product`.\n   - **Properties** (both relationships and details): e.g., `places`, `contains`, `bought by`, `used on`, plus details like `price`, `size`, and dates `ordered`, `shipped`, `delivered`.\n   - **Mappings**: connect graph terms to where the data actually lives (e.g., `ordered` → `Orders system`; `shipped`, `delivered` → `Shipping system`).\n2. Run a **top-down** pass (`[t=16:25]`): gather domain experts (who run orders, shipping, returns) to define the classes, relationships, and rules (e.g., `Return within 30 days / counts from: delivery date`).\n3. Run a **bottom-up** pass (`[t=16:43]`): inspect existing `{source-systems}`. Optionally use an LLM for a first pass to extract candidate classes and relationships from chats, docs, and tables, then have a human verify every candidate.\n4. Meet in the middle: combine expert meaning/rules with reality from the data. Modeling as a graph lets you add new kinds later (e.g., `Gift card`) without migrating fixed table schemas or breaking existing queries (`[t=15:20]`).",
+      "success_criteria": "A single reviewed domain graph lists classes, subclass chain(s), relationships, data attributes, business rules, and source-system mappings.",
+      "confidence": "high",
+      "caveats": "An LLM's bottom-up pass only proposes candidates; always have a human verify them before codifying (`[t=17:09]`).",
+      "evidence": [
+        {
+          "timestamp_secs": 911.0,
+          "frame": "frames/shot178.jpg",
+          "quote": "dots + lines = a graph; CLASS · a kind of thing; Customer places Order contains Product",
+          "source": null
+        },
+        {
+          "timestamp_secs": 986.0,
+          "frame": "frames/shot197.jpg",
+          "quote": "TOP-DOWN: experts define classes, relationships & rules",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1029.0,
+          "frame": "frames/shot205.jpg",
+          "quote": "BOTTOM-UP: extract from chats, docs & tables; LLM · first pass",
+          "source": null
+        }
+      ],
+      "scripts": [],
+      "variants": [],
+      "preconditions": [
+        "Target questions and ambiguous terms from step 1 are documented."
+      ],
+      "parameters": [
+        {
+          "name": "source-systems",
+          "description": "Existing tables, chats, or documents containing domain data.",
+          "example": "orders table, shipping table, support chats"
+        }
+      ],
+      "postcondition": null,
+      "checks": [],
+      "failure_notes": [],
+      "usage_count": 0,
+      "verdict": {
+        "outcome": "unverifiable",
+        "detail": "Purely conceptual/design step (top-down expert modeling and bottom-up source review) with no shipped scripts, no executable on the allowlist, and no observable machine postcondition.",
+        "repairs": []
+      }
+    },
+    {
+      "id": "03-reuse-shared-vocabularies",
+      "goal": "Map domain terms to established shared vocabularies instead of inventing duplicates",
+      "actions": "1. Check general and industry-specific vocabularies before minting custom terms (`[t=17:30]`–`[t=19:13]`):\n   - General web / commerce: `schema.org` (products, orders, people, return policies — e.g., `schema:merchantReturnDays` means *the number of days from the delivery date that a product can be returned*).\n   - Finance: **FIBO** (Financial Industry Business Ontology — separates loan types and mortgages/claims).\n   - Healthcare: **SNOMED** (clinical concept codes and hierarchies such as viral pneumonia → pneumonia → lung disease).\n   - Retail / supply chain: **GS1** (global product IDs behind barcodes).\n2. Borrow only the terms you need from `{domain-vocabulary}` and map your internal concepts to them.\n3. Add your own rules on top: a shared vocabulary alone does not encode your local class hierarchy or policy derivation (for example, `schema.org` alone does not state `Jacket ⊂ Clothing`, so `the 30-day policy applies` is **not derivable** until you add that rule in RDFS/OWL — `[t=19:32]`).",
+      "success_criteria": "Every concept covered by an existing standard references its shared term (e.g., `schema:merchantReturnDays`, `schema:Product`), while gaps needing local rules are explicitly noted.",
+      "confidence": "high",
+      "caveats": "Reusing shared vocabularies still requires mapping effort, and vocabularies alone are not rule sets (`[t=19:32]`).",
+      "evidence": [
+        {
+          "timestamp_secs": 1173.0,
+          "frame": "frames/shot236.jpg",
+          "quote": "schema:merchantReturnDays — ...the number of days, counts from: the delivery date, that a product can be returned; SCHEMA.ORG ALONE: Jacket ⊂ Clothing not stated => the 30-day policy applies not derivable",
+          "source": null
+        }
+      ],
+      "scripts": [],
+      "variants": [],
+      "preconditions": [
+        "Draft domain graph exists with named classes and properties."
+      ],
+      "parameters": [
+        {
+          "name": "domain-vocabulary",
+          "description": "Shared standard vocabulary to borrow terms from.",
+          "example": "schema.org"
+        }
+      ],
+      "postcondition": null,
+      "checks": [],
+      "failure_notes": [],
+      "usage_count": 0,
+      "verdict": {
+        "outcome": "unverifiable",
+        "detail": "Purely conceptual/design vocabulary-mapping step (schema.org, FIBO, SNOMED, GS1) with no shipped scripts, no executable on the allowlist, and no observable machine postcondition.",
+        "repairs": []
+      }
+    },
+    {
+      "id": "04-encode-rdf-triples-and-iris",
+      "goal": "Encode instance facts as RDF triples with global IRIs and typed literals, queryable via SPARQL",
+      "actions": "1. Define IRI prefixes so every entity, relationship, and reused term has one unambiguous web-style name (short prefixes expand to full IRIs):\n   ```turtle\n   @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n   @prefix store: <{base-ns}> .\n   @prefix order: <{order-prefix}> .\n   # Example expansions shown on screen:\n   # customer:maria    -> https://store.example/customer/maria\n   # store:deliveredOn -> https://store.example/ns#deliveredOn\n   # schema:Product    -> https://schema.org/Product\n   ```\n2. Express every graph edge and attribute as a **subject–predicate–object** triple (a thing, a relationship, and another thing or typed literal value):\n   ```turtle\n   order:42 store:placedBy customer:maria .\n   order:42 store:contains bundle:winter-1 .\n   order:42 store:deliveredOn \"2026-10-23\"^^xsd:date .\n   ```\n3. Look up facts by name/IRI using **SPARQL**:\n   ```sparql\n   PREFIX order: <{order-prefix}>\n   PREFIX store: <{base-ns}>\n   SELECT ?date WHERE { order:42 store:deliveredOn ?date . }\n   # answer: \"2026-10-23\"\n   ```",
+      "success_criteria": "Every entity and predicate uses a prefixed IRI (never a bare ambiguous label), scalar attributes use typed literals (e.g., `xsd:date`), and a SPARQL `SELECT` returns the expected value.",
+      "confidence": "high",
+      "caveats": "One IRI always denotes one thing, but two different IRIs from different systems can still refer to the same real-world thing (`[t=21:27]`).",
+      "evidence": [
+        {
+          "timestamp_secs": 1257.0,
+          "frame": "frames/shot252.jpg",
+          "quote": "order:42 store:placedBy customer:maria; order:42 store:contains bundle:winter-1; order:42 store:deliveredOn \"2026-10-23\"^^xsd:date",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1276.0,
+          "frame": "frames/shot256.jpg",
+          "quote": "IRIs · short names stand for full IRIs: customer:maria -> https://store.example/customer/maria; store:deliveredOn -> https://store.example/ns#deliveredOn; schema:Product -> https://schema.org/Product",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1309.0,
+          "frame": "frames/shot262.jpg",
+          "quote": "PREFIX order: <https://store.example/order/> PREFIX store: <https://store.example/ns#> SELECT ?date WHERE { order:42 store:deliveredOn ?date . }",
+          "source": null
+        }
+      ],
+      "scripts": [],
+      "variants": [],
+      "preconditions": [
+        "Domain classes, properties, and reused vocabulary terms are chosen."
+      ],
+      "parameters": [
+        {
+          "name": "base-ns",
+          "description": "Your organization's base namespace IRI.",
+          "example": "https://store.example/ns#"
+        },
+        {
+          "name": "order-prefix",
+          "description": "IRI prefix for order instances.",
+          "example": "https://store.example/order/"
+        }
+      ],
+      "postcondition": null,
+      "checks": [],
+      "failure_notes": [],
+      "usage_count": 0,
+      "verdict": {
+        "outcome": "unverifiable",
+        "detail": "Specification template only (RDF Turtle/SPARQL); no scripts ship and no SPARQL/RDF engine executable appears on the step's allowlist, so the SELECT query criterion cannot be executed.",
+        "repairs": []
+      }
+    },
+    {
+      "id": "05-add-rdfs-classes-and-inference",
+      "goal": "Add RDFS subclass hierarchies and domain/range rules so a reasoner can infer implicit types",
+      "actions": "1. Define class hierarchies with `rdfs:subClassOf` (still written as triples, one level up from instances to kinds of things) so a policy attached to a parent class applies to all narrower classes:\n   ```turtle\n   # Fact\n   item:42-1 a store:Jacket .\n\n   # Rules\n   store:Jacket rdfs:subClassOf store:Outerwear .\n   store:Outerwear rdfs:subClassOf store:Clothing .\n\n   # Reasoner infers:\n   # => item:42-1 a store:Clothing .\n   ```\n2. Declare `rdfs:domain` and `rdfs:range` to specify what classes sit on each side of a relationship:\n   ```turtle\n   # Fact\n   order:42 store:placedBy customer:maria .\n\n   # Rules\n   store:placedBy rdfs:domain store:Order .\n   store:placedBy rdfs:range store:Customer .\n\n   # Reasoner infers:\n   # => customer:maria a store:Customer .\n   # (and by domain: order:42 a store:Order .)\n   ```\n3. **Do not treat RDFS as validation.** The reasoner trusts whatever facts it receives: given `order:45 store:placedBy giftcard:GC-7781 .`, RDFS raises no error and instead concludes `giftcard:GC-7781 a store:Customer .` (`[t=23:54]`–`[t=24:09]`).",
+      "success_criteria": "An RDFS reasoner derives `item:42-1 a store:Clothing .` from `Jacket → Outerwear → Clothing` and derives class membership from `rdfs:domain`/`rdfs:range`, with each conclusion traceable to its input facts and rule.",
+      "confidence": "high",
+      "caveats": "RDFS concludes, it does not check data quality (`[t=24:09]`). Also RDFS cannot express disjoint classes, inverse properties, transitive chains, or functional (at-most-one) cardinality — add OWL for those (`[t=24:35]`).",
+      "evidence": [
+        {
+          "timestamp_secs": 1382.0,
+          "frame": "frames/shot276.jpg",
+          "quote": "1 classes & subclasses (rdfs:subClassOf); 2 domain & range (rdfs:domain · rdfs:range)",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1418.0,
+          "frame": "frames/shot283.jpg",
+          "quote": "item:42-1 a store:Jacket . store:Jacket rdfs:subClassOf store:Outerwear . store:Outerwear rdfs:subClassOf store:Clothing . => item:42-1 a store:Clothing .",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1430.0,
+          "frame": "frames/shot286.jpg",
+          "quote": "order:42 store:placedBy customer:maria . store:placedBy rdfs:domain store:Order . store:placedBy rdfs:range store:Customer . => customer:maria a store:Customer .",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1450.0,
+          "frame": "frames/shot293.jpg",
+          "quote": "CONCLUDES · DOESN'T CHECK: order:45 store:placedBy giftcard:GC-7781 . => giftcard:GC-7781 a store:Customer .",
+          "source": null
+        }
+      ],
+      "scripts": [],
+      "variants": [],
+      "preconditions": [
+        "Instance facts are encoded as RDF triples."
+      ],
+      "parameters": [],
+      "postcondition": null,
+      "checks": [],
+      "failure_notes": [],
+      "usage_count": 0,
+      "verdict": {
+        "outcome": "unverifiable",
+        "detail": "Specification template only (RDFS Turtle); no scripts ship and no RDFS reasoner executable appears on the step's allowlist, so subclass and domain/range inference cannot be executed.",
+        "repairs": []
+      }
+    },
+    {
+      "id": "06-add-owl-axioms-and-guard-sameas",
+      "goal": "Fill RDFS's four expressiveness gaps with OWL axioms while guarding against owl:sameAs merges",
+      "actions": "1. Add the four OWL rules as triples to resolve the gaps RDFS cannot express:\n   - **Disjoint classes** (kinds that never overlap — flags contradictions if one item is typed as both):\n     ```turtle\n     store:Jacket owl:disjointWith store:Shoes .\n     ```\n   - **Inverse properties** (connects systems storing either direction):\n     ```turtle\n     store:places owl:inverseOf store:placedBy .\n     customer:maria store:places order:42 .\n     # Reasoner infers:\n     # => order:42 store:placedBy customer:maria .\n     ```\n   - **Transitive properties** (walks chains such as order → bundle → item):\n     ```turtle\n     store:contains a owl:TransitiveProperty .\n     order:42 store:contains bundle:winter-1 .\n     bundle:winter-1 store:contains item:42-1 .\n     # Reasoner infers:\n     # => order:42 store:contains item:42-1 .\n     ```\n   - **Functional properties** (at most one object per subject):\n     ```turtle\n     store:placedBy a owl:FunctionalProperty .\n     ```\n2. **Guard against OWL's two surprises** (`[t=27:18]`–`[t=28:00]`):\n   - **No Unique Name Assumption**: if `order:42 store:placedBy customer:maria .` and `order:42 store:placedBy import:sam .` are both present, `owl:FunctionalProperty` does **not** raise an error — it infers `customer:maria owl:sameAs import:sam .` (potentially leaking Maria's order to Sam!).\n   - **Open World Assumption**: missing isn't false; it just hasn't been said yet. An order with no customer produces no OWL error.\n   - To treat two distinct customer IRIs as a contradiction instead of merging them, assert:\n     ```turtle\n     customer:maria owl:differentFrom import:sam .\n     ```",
+      "success_criteria": "Disjoint, inverse, transitive, and functional axioms are declared, inferred chains/inverses are accounted for, and identity-separation (`owl:differentFrom`) or SHACL validation is planned wherever `owl:sameAs` could silently merge distinct records.",
+      "confidence": "high",
+      "caveats": "Never blindly trust inferred `owl:sameAs` links across messy imports or multi-system data; OWL assumes no unique names and an open world (`[t=27:41]`).",
+      "evidence": [
+        {
+          "timestamp_secs": 1572.0,
+          "frame": "frames/shot316.jpg",
+          "quote": "store:Jacket owl:disjointWith store:Shoes .",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1591.0,
+          "frame": "frames/shot321.jpg",
+          "quote": "store:places owl:inverseOf store:placedBy . customer:maria store:places order:42 . => order:42 store:placedBy customer:maria .",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1606.0,
+          "frame": "frames/shot326.jpg",
+          "quote": "store:contains a owl:TransitiveProperty . order:42 store:contains bundle:winter-1 . bundle:winter-1 store:contains item:42-1 . => order:42 store:contains item:42-1 .",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1616.0,
+          "frame": "frames/shot329.jpg",
+          "quote": "store:placedBy a owl:FunctionalProperty .",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1656.0,
+          "frame": "frames/shot340.jpg",
+          "quote": "order:42 store:placedBy customer:maria . order:42 store:placedBy import:sam . => customer:maria owl:sameAs import:sam .",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1670.0,
+          "frame": "frames/shot344.jpg",
+          "quote": "Open world assumption: Missing isn't false. It just hasn't been said yet. IF STORED (IT ISN'T): customer:maria owl:differentFrom import:sam",
+          "source": null
+        }
+      ],
+      "scripts": [],
+      "variants": [],
+      "preconditions": [
+        "RDF facts and RDFS subclass/domain/range triples are defined."
+      ],
+      "parameters": [],
+      "postcondition": null,
+      "checks": [],
+      "failure_notes": [],
+      "usage_count": 0,
+      "verdict": {
+        "outcome": "unverifiable",
+        "detail": "Specification template only (OWL Turtle); no scripts ship and no OWL reasoner executable appears on the step's allowlist, so axiom evaluation and owl:sameAs/owl:differentFrom behavior cannot be executed.",
+        "repairs": []
+      }
+    },
+    {
+      "id": "07-validate-data-with-shacl",
+      "goal": "Author SHACL shapes to validate stored data under a closed-world assumption and inspect violations",
+      "actions": "1. Define a **SHACL** shape (also triples) stating what valid stored records must look like — which class it targets, which properties, cardinality, class membership, and datatype:\n   ```turtle\n   @prefix sh: <http://www.w3.org/ns/shacl#> .\n   @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n   @prefix store: <https://store.example/ns#> .\n   store:OrderShape a sh:NodeShape ;\n     sh:targetClass store:Order ;\n     sh:property store:OrderCustomerShape ,\n       [ sh:path store:deliveredOn ; sh:maxCount 1 ;\n         sh:datatype xsd:date ] .\n   store:OrderCustomerShape a sh:PropertyShape ;\n     sh:path store:placedBy ;\n     sh:minCount 1 ; sh:maxCount 1 ;\n     sh:class store:Customer .\n   ```\n2. Validate the **stored data as-is** (closed-world assumption: if it is not stored, it is a violation — `[t=29:37]`–`[t=29:45]`). Confirm it catches the four canonical errors shown in the report:\n   - Two customers on one order (`order:42`): `placedBy · sh:maxCount 1`\n   - Missing customer (`order:43`): `placedBy · sh:minCount 1`\n   - Non-date literal such as `\"last Tuesday\"` (`order:44`): `deliveredOn · sh:datatype`\n   - Non-customer value such as `giftcard:GC-7781` (`order:45`): `placedBy · sh:class`\n3. Inspect each validation report entry for structured remediation by a human or agent:\n   - `sh:focusNode` (e.g., `order:45`)\n   - `sh:resultPath` (e.g., `store:placedBy`)\n   - `sh:value` (e.g., `giftcard:GC-7781`)\n   - `sh:sourceShape` (e.g., `store:OrderCustomerShape`)\n4. **Run both OWL and SHACL in practice**: SHACL validates the stored data; OWL reasons out new facts from it (`[t=30:05]`).",
+      "success_criteria": "SHACL shapes validate stored records under closed-world semantics and emit structured reports identifying focus node, property path, offending value, and violated shape.",
+      "confidence": "high",
+      "caveats": "OWL (open-world inference) and SHACL (closed-world validation) solve different jobs; neither replaces the other (`[t=29:26]`–`[t=30:05]`).",
+      "evidence": [
+        {
+          "timestamp_secs": 1722.0,
+          "frame": "frames/shot355.jpg",
+          "quote": "store:OrderShape a sh:NodeShape ; sh:targetClass store:Order ; sh:property store:OrderCustomerShape , [ sh:path store:deliveredOn ; sh:maxCount 1 ; sh:datatype xsd:date ] . store:OrderCustomerShape a sh:PropertyShape ; sh:path store:placedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class store:Customer .",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1762.0,
+          "frame": "frames/shot367.jpg",
+          "quote": "VALIDATION REPORT · STORE:ORDERSHAPE: order:42 placedBy · sh:maxCount 1; order:43 placedBy · sh:minCount 1; order:44 deliveredOn · sh:datatype; order:45 placedBy · sh:class; sh:focusNode order:45; sh:resultPath store:placedBy; sh:value giftcard:GC-7781; sh:sourceShape store:OrderCustomerShape",
+          "source": null
+        },
+        {
+          "timestamp_secs": 1785.0,
+          "frame": "frames/shot371.jpg",
+          "quote": "OWL Inference — works out new facts (open world: might just be unknown); SHACL Validation — checks the data you have (closed world)",
+          "source": null
+        }
+      ],
+      "scripts": [],
+      "variants": [],
+      "preconditions": [
+        "Expected classes, relationships, cardinalities, and literal datatypes are defined."
+      ],
+      "parameters": [],
+      "postcondition": null,
+      "checks": [],
+      "failure_notes": [],
+      "usage_count": 0,
+      "verdict": {
+        "outcome": "unverifiable",
+        "detail": "Specification template only (SHACL Turtle); no scripts ship and no SHACL validator executable appears on the step's allowlist, so closed-world validation and violation reports cannot be executed.",
+        "repairs": []
+      }
+    },
+    {
+      "id": "08-ground-agent-with-semantic-layer",
+      "goal": "Wire the LLM agent to the ontology and mappings via the 5-step neurosymbolic grounding loop",
+      "actions": "Route agent questions through the 5-step neurosymbolic grounding loop — *probabilistic reasoning on the inside, logical guardrails on the outside* (`[t=32:10]`–`[t=34:36]`):\n\n1. **Question** — The LLM parses messy natural language (e.g., `\"Can I just return the jacket?\"` / *\"fits like a sleeping bag\"*). That is the guessing part.\n2. **Tool call** — Instead of answering from memory or raw table names, the LLM calls a tool that speaks the ontology's language:\n   ```\n   returnWindow(item: item:42-1, order: order:42)\n   # typed: Jacket\n   ```\n3. **Ontology (reasoner)** — The reasoner resolves class inheritance and containment chains (`order 42 → winter bundle → item 42-1` via transitive `contains`; `item 42-1` is `Clothing` via `rdfs:subClassOf`), identifying the rule: `Return within 30 days / counts from: delivery date`.\n4. **Mappings → deterministic query** — The semantic layer maps ontology terms to the authoritative physical column (`delivered` → courier system → `shipping.delivered_at`, not warehouse system) and deterministically generates and executes the query:\n   ```sql\n   SELECT s.delivered_at\n   FROM orders o\n   JOIN shipping s ON s.order_id = o.order_id\n   WHERE o.order_id = 42;\n   -- -> delivered_at = 2026-10-23\n   ```\n5. **Answer with receipt** — The agent computes the result and returns an auditable provenance chain (**not** chain-of-thought rationalization) citing rule, dates, tables, and answer:\n   ```\n   RECEIPT\n   rule    Clothing · 30 days\n   dates   delivered 25 days ago\n   tables  orders, shipping\n   answer  5 days left\n   ```\nPublish the ontology + mappings once as the **semantic layer** (`[t=35:34]`) so policy updates apply across every agent automatically (*\"thin agents on a smarter, shared substrate\"*, `[t=37:26]`).",
+      "success_criteria": "Each agent answer cites the originating ontology rule, derived/queried date or value, deterministic query tables, and final calculation.",
+      "confidence": "high",
+      "caveats": "Grounding does not eliminate all LLM errors (for instance, the model could still select the wrong order ID), so keep validation and guardrails around tool arguments (`[t=34:27]`).",
+      "evidence": [
+        {
+          "timestamp_secs": 2016.0,
+          "frame": "frames/shot420.jpg",
+          "quote": "STEP 1 QUESTION; STEP 2 TOOL CALL returnWindow(item: item:42-1, order: order:42); STEP 3 ONTOLOGY reasoner; STEP 4 MAPPINGS shipping.delivered_at; SELECT s.delivered_at FROM orders o JOIN shipping s ON s.order_id = o.order_id WHERE o.order_id = 42; RECEIPT: rule Clothing · 30 days, dates delivered 25 days ago, tables orders, shipping, answer 5 days left",
+          "source": null
+        },
+        {
+          "timestamp_secs": 2135.0,
+          "frame": "frames/shot441.jpg",
+          "quote": "THE ONTOLOGY + MAPPINGS (delivered -> shipping.delivered_at) sitting between systems and dashboards, apps, AI agents",
+          "source": null
+        }
+      ],
+      "scripts": [],
+      "variants": [],
+      "preconditions": [
+        "Ontology (RDF/RDFS/OWL), SHACL shapes, and source-system mappings are published as a shared semantic layer sitting between data systems and consumers (dashboards, apps, AI agents)."
+      ],
+      "parameters": [],
+      "postcondition": null,
+      "checks": [],
+      "failure_notes": [],
+      "usage_count": 0,
+      "verdict": {
+        "outcome": "unverifiable",
+        "detail": "Architectural/integration specification (LLM tool call, ontology reasoner, SQL mapping, receipt); no scripts, database, SQL engine executable, reasoner, or agent harness ship or appear on the step's allowlist.",
+        "repairs": []
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "text": "schema:merchantReturnDays",
+      "timestamp_secs": 1173.0,
+      "frame": "frames/shot236.jpg"
+    },
+    {
+      "text": "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
+      "timestamp_secs": 1257.0,
+      "frame": "frames/shot252.jpg"
+    },
+    {
+      "text": "order:42 store:deliveredOn \"2026-10-23\"^^xsd:date",
+      "timestamp_secs": 1257.0,
+      "frame": "frames/shot252.jpg"
+    },
+    {
+      "text": "PREFIX order: <https://store.example/order/> PREFIX store: <https://store.example/ns#> SELECT ?date WHERE { order:42 store:deliveredOn ?date . }",
+      "timestamp_secs": 1309.0,
+      "frame": "frames/shot262.jpg"
+    },
+    {
+      "text": "store:Jacket rdfs:subClassOf store:Outerwear .",
+      "timestamp_secs": 1418.0,
+      "frame": "frames/shot283.jpg"
+    },
+    {
+      "text": "store:placedBy rdfs:domain store:Order . store:placedBy rdfs:range store:Customer .",
+      "timestamp_secs": 1430.0,
+      "frame": "frames/shot286.jpg"
+    },
+    {
+      "text": "store:Jacket owl:disjointWith store:Shoes .",
+      "timestamp_secs": 1572.0,
+      "frame": "frames/shot316.jpg"
+    },
+    {
+      "text": "store:places owl:inverseOf store:placedBy .",
+      "timestamp_secs": 1591.0,
+      "frame": "frames/shot321.jpg"
+    },
+    {
+      "text": "store:contains a owl:TransitiveProperty .",
+      "timestamp_secs": 1606.0,
+      "frame": "frames/shot326.jpg"
+    },
+    {
+      "text": "store:placedBy a owl:FunctionalProperty .",
+      "timestamp_secs": 1616.0,
+      "frame": "frames/shot329.jpg"
+    },
+    {
+      "text": "customer:maria owl:sameAs import:sam .",
+      "timestamp_secs": 1656.0,
+      "frame": "frames/shot340.jpg"
+    },
+    {
+      "text": "customer:maria owl:differentFrom import:sam",
+      "timestamp_secs": 1670.0,
+      "frame": "frames/shot344.jpg"
+    },
+    {
+      "text": "store:OrderShape a sh:NodeShape ; sh:targetClass store:Order ; sh:property store:OrderCustomerShape , [ sh:path store:deliveredOn ; sh:maxCount 1 ; sh:datatype xsd:date ] .",
+      "timestamp_secs": 1722.0,
+      "frame": "frames/shot355.jpg"
+    },
+    {
+      "text": "store:OrderCustomerShape a sh:PropertyShape ; sh:path store:placedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class store:Customer .",
+      "timestamp_secs": 1722.0,
+      "frame": "frames/shot355.jpg"
+    },
+    {
+      "text": "sh:focusNode order:45 ; sh:resultPath store:placedBy ; sh:value giftcard:GC-7781 ; sh:sourceShape store:OrderCustomerShape",
+      "timestamp_secs": 1762.0,
+      "frame": "frames/shot367.jpg"
+    },
+    {
+      "text": "returnWindow(item: item:42-1, order: order:42)",
+      "timestamp_secs": 2016.0,
+      "frame": "frames/shot420.jpg"
+    },
+    {
+      "text": "SELECT s.delivered_at FROM orders o JOIN shipping s ON s.order_id = o.order_id WHERE o.order_id = 42;",
+      "timestamp_secs": 2016.0,
+      "frame": "frames/shot420.jpg"
+    }
+  ],
+  "gaps": [
+    "Chapters 1–7 (00:00–14:14) cover motivation, history (Dartmouth AI, Pandemonium, Shakey, expert systems, Cyc, ML/transformers, Aristotle, Porphyry's tree, Linnaeus, Quillian/Collins semantic networks, Gruber's definition, Semantic Web/MCF->RDF, Google Knowledge Graph) and are summarized conceptually rather than turned into steps.",
+    "Only 22 representative keyframes out of 483 timeline segments were visually inspected (selected from the technical chapters 8–18); the speaker's creator captions (`transcript_source: creator-captions`) covered the full 39:10 talk.",
+    "The video intentionally skips the underlying formal logic (Description Logic) of OWL (`[t=30:47]`), and does not demonstrate running a live triplestore, OWL reasoner, or SHACL validator CLI — so those steps provide specification templates rather than runnable scripts.",
+    "Minor detail check: the on-screen SQL join condition is partially scrolled in `shot419.jpg` (`ON s.order_id = `) and fully visible in `shot420.jpg` (`ON s.order_id = o.order_id`).",
+    "No local OCR engine on Linux; all on-screen Turtle/SPARQL/SHACL/SQL strings were read directly from keyframe pixels."
+  ],
+  "history": [],
+  "task_graph": {
+    "nodes": [
+      "01-define-competency-questions",
+      "02-model-graph-hybrid",
+      "03-reuse-shared-vocabularies",
+      "04-encode-rdf-triples-and-iris",
+      "05-add-rdfs-classes-and-inference",
+      "06-add-owl-axioms-and-guard-sameas",
+      "07-validate-data-with-shacl",
+      "08-ground-agent-with-semantic-layer"
+    ],
+    "transitions": [
+      {
+        "from": "START",
+        "to": "01-define-competency-questions",
+        "count": 1
+      },
+      {
+        "from": "01-define-competency-questions",
+        "to": "02-model-graph-hybrid",
+        "count": 1
+      },
+      {
+        "from": "02-model-graph-hybrid",
+        "to": "03-reuse-shared-vocabularies",
+        "count": 1
+      },
+      {
+        "from": "03-reuse-shared-vocabularies",
+        "to": "04-encode-rdf-triples-and-iris",
+        "count": 1
+      },
+      {
+        "from": "04-encode-rdf-triples-and-iris",
+        "to": "05-add-rdfs-classes-and-inference",
+        "count": 1
+      },
+      {
+        "from": "05-add-rdfs-classes-and-inference",
+        "to": "06-add-owl-axioms-and-guard-sameas",
+        "count": 1
+      },
+      {
+        "from": "06-add-owl-axioms-and-guard-sameas",
+        "to": "07-validate-data-with-shacl",
+        "count": 1
+      },
+      {
+        "from": "07-validate-data-with-shacl",
+        "to": "08-ground-agent-with-semantic-layer",
+        "count": 1
+      },
+      {
+        "from": "08-ground-agent-with-semantic-layer",
+        "to": "END",
+        "count": 1
+      }
+    ]
+  }
+}

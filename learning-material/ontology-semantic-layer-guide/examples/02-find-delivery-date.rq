@@ -1,0 +1,12 @@
+# Complete SPARQL SELECT Query (Chapter 5 / Skill Step 04)
+# Status: Specification template — NOT executed in this environment (no SPARQL engine installed).
+
+PREFIX order: <https://store.example/order/>
+PREFIX store: <https://store.example/ns#>
+
+SELECT ?date
+WHERE {
+  order:42 store:deliveredOn ?date .
+}
+# Expected result against 01-store-facts.ttl:
+# ?date = "2026-10-23"^^xsd:date

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 315" width="760" height="315" style="max-width:100%;height:auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;">
+<style>
+  text { font-family: 'Inter', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; }
+  .title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+  .subtitle { font-size: 11px; fill: #475569; }
+  .h { font-size: 12.5px; font-weight: 700; fill: #1E293B; }
+  .h-white { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .b { font-size: 11px; fill: #334155; }
+  .b-sm { font-size: 10px; fill: #475569; }
+  .mono { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 10.5px; fill: #0F172A; }
+  .mono-sm { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 9.5px; fill: #1E293B; }
+  .badge { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+</style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#4338CA"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+
+  <text x="24" y="28" class="title">The Four OWL Axioms Filling RDFS's Expressiveness Gaps</text>
+  <text x="24" y="45" class="subtitle">Skill Step 06 (shot316.jpg, shot321.jpg, shot326.jpg, shot329.jpg, shot340.jpg)</text>
+
+  <!-- Card 1: Disjoint -->
+  <rect x="24" y="62" width="348" height="110" rx="8" fill="#F8FAFC" stroke="#4338CA" stroke-width="1.5"/>
+  <text x="38" y="82" class="badge" fill="#4338CA">1. DISJOINT CLASSES (NO OVERLAP)</text>
+  <circle cx="112" cy="116" r="24" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.5"/>
+  <text x="112" y="120" text-anchor="middle" class="b-sm" font-weight="700">Jacket</text>
+  <line x1="150" y1="90" x2="150" y2="142" stroke="#BE123C" stroke-width="2.5"/>
+  <circle cx="188" cy="116" r="24" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.5"/>
+  <text x="188" y="120" text-anchor="middle" class="b-sm" font-weight="700">Shoes</text>
+  <text x="232" y="114" class="b-sm">Contradiction if</text>
+  <text x="232" y="128" class="b-sm">typed as both!</text>
+  <text x="38" y="160" class="mono-sm">store:Jacket owl:disjointWith store:Shoes .</text>
+
+  <!-- Card 2: Inverse -->
+  <rect x="388" y="62" width="348" height="110" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="402" y="82" class="badge" fill="#0F766E">2. INVERSE PROPERTIES (OPPOSITES)</text>
+  <rect x="412" y="102" width="84" height="28" rx="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+  <text x="454" y="120" text-anchor="middle" class="b-sm" font-weight="700">Maria</text>
+  <rect x="614" y="102" width="84" height="28" rx="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+  <text x="656" y="120" text-anchor="middle" class="b-sm" font-weight="700">order:42</text>
+  <line x1="496" y1="110" x2="612" y2="110" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="554" y="104" text-anchor="middle" class="mono-sm">places</text>
+  <line x1="614" y1="124" x2="498" y2="124" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-teal)"/>
+  <text x="554" y="139" text-anchor="middle" class="mono-sm" fill="#0F766E">⇒ placedBy</text>
+  <text x="402" y="160" class="mono-sm">store:places owl:inverseOf store:placedBy .</text>
+
+  <!-- Card 3: Transitive -->
+  <rect x="24" y="186" width="348" height="114" rx="8" fill="#F8FAFC" stroke="#4338CA" stroke-width="1.5"/>
+  <text x="38" y="206" class="badge" fill="#4338CA">3. TRANSITIVE PROPERTIES (CHAINS)</text>
+  <rect x="38" y="220" width="76" height="26" rx="13" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+  <text x="76" y="237" text-anchor="middle" class="b-sm">order:42</text>
+  <rect x="152" y="220" width="84" height="26" rx="13" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+  <text x="194" y="237" text-anchor="middle" class="b-sm">winter-1</text>
+  <rect x="274" y="220" width="84" height="26" rx="13" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
+  <text x="316" y="237" text-anchor="middle" class="b-sm">item:42-1</text>
+  <line x1="114" y1="233" x2="150" y2="233" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="236" y1="233" x2="272" y2="233" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+  <path d="M 76 246 Q 196 276 314 248" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-indigo)"/>
+  <text x="196" y="272" text-anchor="middle" class="mono-sm" fill="#4338CA">⇒ contains</text>
+  <text x="38" y="290" class="mono-sm">store:contains a owl:TransitiveProperty .</text>
+
+  <!-- Card 4: Functional + sameAs warning -->
+  <rect x="388" y="186" width="348" height="114" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="402" y="206" class="badge" fill="#B45309">4. FUNCTIONAL (AT MOST 1) — MERGE RISK!</text>
+  <text x="402" y="224" class="mono-sm">store:placedBy a owl:FunctionalProperty .</text>
+  <text x="402" y="242" class="mono-sm">order:42 → customer:maria  AND  import:sam</text>
+  <text x="402" y="261" class="mono-sm" fill="#BE123C" font-weight="700">⇒ customer:maria owl:sameAs import:sam</text>
+  <text x="402" y="278" class="b-sm" fill="#92400E">No Unique Name Assumption! Guard with:</text>
+  <text x="402" y="292" class="mono-sm" fill="#0F766E">customer:maria owl:differentFrom import:sam</text>
+
+</svg>

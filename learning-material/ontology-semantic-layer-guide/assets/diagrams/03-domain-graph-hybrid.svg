@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355" style="max-width:100%;height:auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;">
+<style>
+  text { font-family: 'Inter', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; }
+  .title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+  .subtitle { font-size: 11px; fill: #475569; }
+  .h { font-size: 12.5px; font-weight: 700; fill: #1E293B; }
+  .h-white { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .b { font-size: 11px; fill: #334155; }
+  .b-sm { font-size: 10px; fill: #475569; }
+  .mono { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 10.5px; fill: #0F172A; }
+  .mono-sm { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 9.5px; fill: #1E293B; }
+  .badge { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+</style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#4338CA"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+
+  <text x="24" y="28" class="title">Hybrid Domain Graph: Top-Down Experts + Bottom-Up Data</text>
+  <text x="24" y="45" class="subtitle">Skill Step 02 (shot178.jpg, shot197.jpg, shot205.jpg) — Dots + lines = a graph</text>
+
+  <!-- Top-Down Banner -->
+  <rect x="24" y="60" width="348" height="46" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.5"/>
+  <text x="38" y="79" class="badge" fill="#4338CA">TOP-DOWN PASS (DOMAIN EXPERTS)</text>
+  <text x="38" y="96" class="b-sm">Orders, shipping &amp; returns teams define classes &amp; rules</text>
+
+  <!-- Bottom-Up Banner -->
+  <rect x="388" y="60" width="348" height="46" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="402" y="79" class="badge" fill="#B45309">BOTTOM-UP PASS (EXISTING SOURCES)</text>
+  <text x="402" y="96" class="b-sm">Chats, docs &amp; tables · LLM first pass → human verifies</text>
+
+  <line x1="198" y1="106" x2="198" y2="124" stroke="#4338CA" stroke-width="1.5" marker-end="url(#arr-indigo)"/>
+  <line x1="562" y1="106" x2="562" y2="124" stroke="#B45309" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+  <!-- Graph Container -->
+  <rect x="24" y="128" width="712" height="208" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="5,4" stroke-width="1.4"/>
+
+  <!-- Nodes: Customer, Order, Product, Gift card -->
+  <rect x="46" y="198" width="114" height="38" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="103" y="221" text-anchor="middle" class="h">Customer</text>
+
+  <rect x="252" y="198" width="114" height="38" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="309" y="221" text-anchor="middle" class="h">Order</text>
+
+  <rect x="478" y="198" width="114" height="38" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="535" y="221" text-anchor="middle" class="h">Product</text>
+  <text x="535" y="250" text-anchor="middle" class="mono-sm">price · size</text>
+
+  <rect x="148" y="268" width="110" height="34" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/>
+  <text x="203" y="289" text-anchor="middle" class="h" fill="#92400E">Gift card</text>
+
+  <!-- Taxonomy Chain above Product -->
+  <rect x="614" y="138" width="102" height="28" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.4"/>
+  <text x="665" y="156" text-anchor="middle" class="h" fill="#312E81">Jacket</text>
+  <rect x="614" y="178" width="102" height="28" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.4"/>
+  <text x="665" y="196" text-anchor="middle" class="h" fill="#312E81">Outerwear</text>
+  <rect x="614" y="218" width="102" height="28" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.4"/>
+  <text x="665" y="236" text-anchor="middle" class="h" fill="#312E81">Clothing</text>
+
+  <line x1="665" y1="166" x2="665" y2="177" stroke="#4338CA" stroke-width="1.4" marker-end="url(#arr-indigo)"/>
+  <line x1="665" y1="206" x2="665" y2="217" stroke="#4338CA" stroke-width="1.4" marker-end="url(#arr-indigo)"/>
+  <line x1="614" y1="232" x2="594" y2="222" stroke="#4338CA" stroke-width="1.4" marker-end="url(#arr-indigo)"/>
+  <text x="665" y="264" text-anchor="middle" class="b-sm" fill="#4338CA">subClassOf chain</text>
+
+  <!-- Edges -->
+  <line x1="160" y1="217" x2="250" y2="217" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="205" y="210" text-anchor="middle" class="b-sm">places</text>
+
+  <line x1="366" y1="217" x2="476" y2="217" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="421" y="210" text-anchor="middle" class="b-sm">contains</text>
+
+  <line x1="168" y1="268" x2="122" y2="238" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+  <text x="115" y="262" text-anchor="middle" class="b-sm" fill="#92400E">bought by</text>
+
+  <line x1="242" y1="268" x2="278" y2="238" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+  <text x="280" y="260" text-anchor="middle" class="b-sm" fill="#92400E">used on</text>
+
+  <!-- Policy callout -->
+  <rect x="292" y="138" width="218" height="46" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="304" y="156" class="h" fill="#115E59">Return within 30 days</text>
+  <text x="304" y="173" class="b-sm">counts from: delivery date</text>
+  <line x1="340" y1="184" x2="322" y2="198" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+  <!-- Date pills & system mapping -->
+  <rect x="282" y="266" width="68" height="22" rx="11" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1"/>
+  <text x="316" y="281" text-anchor="middle" class="mono-sm">ordered</text>
+  <rect x="358" y="266" width="68" height="22" rx="11" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.1"/>
+  <text x="392" y="281" text-anchor="middle" class="mono-sm">shipped</text>
+  <rect x="434" y="266" width="76" height="22" rx="11" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="472" y="281" text-anchor="middle" class="mono-sm">delivered</text>
+
+  <rect x="274" y="302" width="88" height="24" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.1"/>
+  <text x="318" y="318" text-anchor="middle" class="b-sm">Orders system</text>
+  <rect x="378" y="302" width="128" height="24" rx="5" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="442" y="318" text-anchor="middle" class="b-sm" fill="#115E59">Shipping system</text>
+
+  <line x1="316" y1="288" x2="316" y2="302" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="392" y1="288" x2="416" y2="302" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="472" y1="288" x2="458" y2="302" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+</svg>

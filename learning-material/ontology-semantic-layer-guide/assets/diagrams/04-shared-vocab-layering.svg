@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" style="max-width:100%;height:auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;">
+<style>
+  text { font-family: 'Inter', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; }
+  .title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+  .subtitle { font-size: 11px; fill: #475569; }
+  .h { font-size: 12.5px; font-weight: 700; fill: #1E293B; }
+  .h-white { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .b { font-size: 11px; fill: #334155; }
+  .b-sm { font-size: 10px; fill: #475569; }
+  .mono { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 10.5px; fill: #0F172A; }
+  .mono-sm { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 9.5px; fill: #1E293B; }
+  .badge { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+</style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#4338CA"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+
+  <text x="24" y="28" class="title">Reusing Shared Vocabularies + Adding Local Rules</text>
+  <text x="24" y="45" class="subtitle">Skill Step 03 (shot236.jpg) — Shared vocabularies give agreed names, not complete local rule sets</text>
+
+  <!-- 4 Vocab Cards -->
+  <rect x="24" y="66" width="166" height="62" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.5"/>
+  <text x="38" y="86" class="h" fill="#312E81">schema.org</text>
+  <text x="38" y="102" class="b-sm">Web / E-Commerce</text>
+  <text x="38" y="117" class="mono-sm">merchantReturnDays</text>
+
+  <rect x="206" y="66" width="166" height="62" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+  <text x="220" y="86" class="h">FIBO</text>
+  <text x="220" y="102" class="b-sm">Finance</text>
+  <text x="220" y="117" class="b-sm">Loans, mortgages, claims</text>
+
+  <rect x="388" y="66" width="166" height="62" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+  <text x="402" y="86" class="h">SNOMED</text>
+  <text x="402" y="102" class="b-sm">Healthcare</text>
+  <text x="402" y="117" class="b-sm">Clinical hierarchies</text>
+
+  <rect x="570" y="66" width="166" height="62" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+  <text x="584" y="86" class="h">GS1</text>
+  <text x="584" y="102" class="b-sm">Retail / Supply Chain</text>
+  <text x="584" y="117" class="b-sm">Global barcode IDs</text>
+
+  <!-- Gap Demonstration -->
+  <rect x="24" y="148" width="340" height="82" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.5"/>
+  <text x="40" y="168" class="badge" fill="#BE123C">SCHEMA.ORG ALONE (GAP)</text>
+  <text x="40" y="188" class="mono-sm">Jacket ⊂ Clothing   → not stated</text>
+  <text x="40" y="206" class="mono-sm">30-day policy applies → not derivable</text>
+  <text x="40" y="222" class="b-sm" fill="#881337">Vocabularies alone are not rule sets.</text>
+
+  <line x1="364" y1="189" x2="394" y2="189" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <rect x="398" y="148" width="338" height="82" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="414" y="168" class="badge" fill="#0F766E">SHARED TERMS + YOUR LOCAL RULES</text>
+  <text x="414" y="188" class="mono-sm">Reuse: schema:Product, schema:merchantReturnDays</text>
+  <text x="414" y="206" class="mono-sm">Add RDFS/OWL: Jacket → Outerwear → Clothing</text>
+  <text x="414" y="222" class="b-sm" fill="#115E59">Now the 30-day rule becomes derivable!</text>
+
+</svg>

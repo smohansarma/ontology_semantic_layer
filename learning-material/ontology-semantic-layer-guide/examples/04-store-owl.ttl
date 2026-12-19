@@ -1,0 +1,43 @@
+# Complete OWL Axioms Example (Chapter 7 / Skill Step 06)
+# Status: Specification template — NOT executed in this environment (no OWL reasoner installed).
+# All prefixes used in this file are explicitly declared below.
+
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix store:    <https://store.example/ns#> .
+@prefix order:    <https://store.example/order/> .
+@prefix customer: <https://store.example/customer/> .
+@prefix import:   <https://store.example/import/> .
+@prefix bundle:   <https://store.example/bundle/> .
+@prefix item:     <https://store.example/item/> .
+
+# --- Ontology header (standard OWL declaration; adaptation for completeness) ---
+<https://store.example/ontology> a owl:Ontology .
+
+# --- Four OWL axioms filling RDFS expressiveness gaps ---
+# 1. Disjoint classes
+store:Jacket owl:disjointWith store:Shoes .
+
+# 2. Inverse properties
+store:places owl:inverseOf store:placedBy .
+
+# 3. Transitive properties
+store:contains a owl:TransitiveProperty .
+
+# 4. Functional properties
+store:placedBy a owl:FunctionalProperty .
+
+# --- Sample facts illustrating inverse and transitive inference ---
+customer:maria  store:places   order:42 .
+order:42        store:contains bundle:winter-1 .
+bundle:winter-1 store:contains item:42-1 .
+
+# --- Sample facts illustrating No Unique Name Assumption (owl:sameAs surprise) ---
+order:42 store:placedBy customer:maria .
+order:42 store:placedBy import:sam .
+# Under owl:FunctionalProperty WITHOUT the line below, OWL infers:
+#   customer:maria owl:sameAs import:sam .
+
+# --- Explicit guard to turn silent merge into a logical contradiction ---
+# Uncomment ONLY when you know the two IRIs denote different real-world entities:
+# customer:maria owl:differentFrom import:sam .

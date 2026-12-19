@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" style="max-width:100%;height:auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;">
+<style>
+  text { font-family: 'Inter', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; }
+  .title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+  .subtitle { font-size: 11px; fill: #475569; }
+  .h { font-size: 12.5px; font-weight: 700; fill: #1E293B; }
+  .h-white { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .b { font-size: 11px; fill: #334155; }
+  .b-sm { font-size: 10px; fill: #475569; }
+  .mono { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 10.5px; fill: #0F172A; }
+  .mono-sm { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 9.5px; fill: #1E293B; }
+  .badge { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+</style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#4338CA"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+
+  <text x="24" y="28" class="title">RDF Triples, Global IRIs &amp; Typed Literals</text>
+  <text x="24" y="45" class="subtitle">Skill Step 04 (shot252.jpg, shot256.jpg) — Ovals = entities (IRIs); Rectangle = typed literal value</text>
+
+  <!-- Central Node order:42 -->
+  <ellipse cx="136" cy="144" rx="76" ry="30" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="136" y="140" text-anchor="middle" class="mono" font-weight="700">order:42</text>
+  <text x="136" y="156" text-anchor="middle" class="b-sm" fill="#4338CA">Subject (thing)</text>
+
+  <!-- Edge 1: placedBy -->
+  <line x1="205" y1="126" x2="364" y2="86" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="234" y="88" width="106" height="20" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="287" y="102" text-anchor="middle" class="mono-sm">store:placedBy</text>
+  <ellipse cx="458" cy="84" rx="88" ry="24" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="458" y="88" text-anchor="middle" class="mono" font-weight="700">customer:maria</text>
+
+  <!-- Edge 2: contains -->
+  <line x1="212" y1="144" x2="364" y2="144" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="236" y="128" width="102" height="20" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="287" y="142" text-anchor="middle" class="mono-sm">store:contains</text>
+  <ellipse cx="458" cy="144" rx="88" ry="24" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="458" y="148" text-anchor="middle" class="mono" font-weight="700">bundle:winter-1</text>
+
+  <!-- Edge 3: deliveredOn (literal) -->
+  <line x1="205" y1="162" x2="352" y2="206" stroke="#B45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <rect x="224" y="176" width="118" height="20" rx="4" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="283" y="190" text-anchor="middle" class="mono-sm">store:deliveredOn</text>
+  <rect x="356" y="186" width="204" height="36" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+  <text x="458" y="203" text-anchor="middle" class="mono" font-weight="700">"2026-10-23"^^xsd:date</text>
+  <text x="458" y="216" text-anchor="middle" class="b-sm" fill="#92400E">Typed literal (a value, not a thing)</text>
+
+  <!-- Prefix Expansion Box -->
+  <rect x="576" y="64" width="164" height="158" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="588" y="84" class="badge" fill="#334155">PREFIX EXPANSION</text>
+  <text x="588" y="103" class="b-sm">Short name → Full IRI</text>
+  <text x="588" y="124" class="mono-sm" font-weight="700">customer:maria</text>
+  <text x="588" y="137" class="b-sm">store.example/customer/maria</text>
+  <text x="588" y="158" class="mono-sm" font-weight="700">store:deliveredOn</text>
+  <text x="588" y="171" class="b-sm">store.example/ns#deliveredOn</text>
+  <text x="588" y="192" class="mono-sm" font-weight="700">schema:Product</text>
+  <text x="588" y="205" class="b-sm">schema.org/Product</text>
+
+  <!-- Linnaeus bar -->
+  <rect x="24" y="232" width="716" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="382" y="249" text-anchor="middle" class="b-sm">Analogy (shot256.jpg): Linnaeus (1758) gave each species one shared name (Homo sapiens) — IRIs do the same for data.</text>
+
+</svg>

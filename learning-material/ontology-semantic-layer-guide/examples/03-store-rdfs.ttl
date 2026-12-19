@@ -1,0 +1,27 @@
+# Complete RDFS Schema + Facts Example (Chapter 6 / Skill Step 05)
+# Status: Specification template — NOT executed in this environment (no RDFS reasoner installed).
+# All prefixes used in this file are explicitly declared below.
+
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix store:    <https://store.example/ns#> .
+@prefix order:    <https://store.example/order/> .
+@prefix customer: <https://store.example/customer/> .
+@prefix item:     <https://store.example/item/> .
+@prefix giftcard: <https://store.example/giftcard/> .
+
+# --- Subclass hierarchy (rules) ---
+store:Jacket    rdfs:subClassOf store:Outerwear .
+store:Outerwear rdfs:subClassOf store:Clothing .
+store:Clothing  rdfs:subClassOf store:Product .
+
+# --- Domain & range (rules) ---
+store:placedBy rdfs:domain store:Order .
+store:placedBy rdfs:range  store:Customer .
+
+# --- Instance facts ---
+item:42-1 a store:Jacket .
+order:42  store:placedBy customer:maria .
+
+# --- Demonstration of why RDFS is NOT validation ---
+# RDFS accepts this fact without error and infers giftcard:GC-7781 a store:Customer .
+order:45 store:placedBy giftcard:GC-7781 .

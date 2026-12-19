@@ -1,0 +1,25 @@
+# Complete RDF/Turtle Instance Facts (Chapter 5 / Skill Step 04)
+# Status: Specification template — NOT executed in this environment (no RDF engine installed).
+# All prefixes used in this file are explicitly declared below.
+
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema:   <https://schema.org/> .
+@prefix store:    <https://store.example/ns#> .
+@prefix order:    <https://store.example/order/> .
+@prefix customer: <https://store.example/customer/> .
+@prefix bundle:   <https://store.example/bundle/> .
+@prefix item:     <https://store.example/item/> .
+
+# Instance triples for Order 42
+order:42 store:placedBy customer:maria .
+order:42 store:contains bundle:winter-1 .
+order:42 store:deliveredOn "2026-10-23"^^xsd:date .
+
+# Additional instance facts supporting Chapters 6-7 (clearly extended from video slides)
+bundle:winter-1 store:contains item:42-1 .
+item:42-1 a store:Jacket .
+order:42 a store:Order .
+customer:maria a store:Customer .
+
+# Example link using a reused schema.org term (adaptation illustrating Step 03 + Step 04)
+store:Clothing schema:merchantReturnDays 30 .

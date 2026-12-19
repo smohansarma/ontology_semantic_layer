@@ -1,0 +1,34 @@
+# Sample Data Graph With the Four Canonical SHACL Violations (Chapter 8 / Skill Step 07)
+# Status: Newly created companion test-data adaptation illustrating the four violations
+#         reported in Skill shot367.jpg — NOT executed in this environment.
+
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix store:    <https://store.example/ns#> .
+@prefix order:    <https://store.example/order/> .
+@prefix customer: <https://store.example/customer/> .
+@prefix import:   <https://store.example/import/> .
+@prefix giftcard: <https://store.example/giftcard/> .
+
+# Known valid customer node
+customer:maria a store:Customer .
+import:sam     a store:Customer .
+giftcard:GC-7781 a store:GiftCard .
+
+# Violation 1: Two customers on one order -> placedBy sh:maxCount 1
+order:42 a store:Order ;
+  store:placedBy customer:maria , import:sam ;
+  store:deliveredOn "2026-10-23"^^xsd:date .
+
+# Violation 2: Missing customer -> placedBy sh:minCount 1
+order:43 a store:Order ;
+  store:deliveredOn "2026-10-24"^^xsd:date .
+
+# Violation 3: Non-date literal -> deliveredOn sh:datatype xsd:date
+order:44 a store:Order ;
+  store:placedBy customer:maria ;
+  store:deliveredOn "last Tuesday" .
+
+# Violation 4: Non-customer object -> placedBy sh:class store:Customer
+order:45 a store:Order ;
+  store:placedBy giftcard:GC-7781 ;
+  store:deliveredOn "2026-10-25"^^xsd:date .

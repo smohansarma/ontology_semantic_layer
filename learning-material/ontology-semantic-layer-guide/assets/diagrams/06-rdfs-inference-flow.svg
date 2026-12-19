@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" style="max-width:100%;height:auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;">
+<style>
+  text { font-family: 'Inter', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; }
+  .title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+  .subtitle { font-size: 11px; fill: #475569; }
+  .h { font-size: 12.5px; font-weight: 700; fill: #1E293B; }
+  .h-white { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .b { font-size: 11px; fill: #334155; }
+  .b-sm { font-size: 10px; fill: #475569; }
+  .mono { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 10.5px; fill: #0F172A; }
+  .mono-sm { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 9.5px; fill: #1E293B; }
+  .badge { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+</style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#4338CA"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+
+  <text x="24" y="28" class="title">How RDFS Inference Works — And Why It Is NOT Validation</text>
+  <text x="24" y="45" class="subtitle">Skill Step 05 (shot283.jpg, shot286.jpg, shot293.jpg) — "CONCLUDES · DOESN'T CHECK"</text>
+
+  <!-- Example 1: subClassOf -->
+  <rect x="24" y="62" width="232" height="58" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+  <text x="36" y="80" class="badge" fill="#334155">FACT + SUBCLASS RULES</text>
+  <text x="36" y="96" class="mono-sm">item:42-1 a store:Jacket .</text>
+  <text x="36" y="110" class="mono-sm">Jacket ⊂ Outerwear ⊂ Clothing</text>
+
+  <line x1="256" y1="91" x2="294" y2="91" stroke="#4338CA" stroke-width="1.7" marker-end="url(#arr-indigo)"/>
+  <rect x="298" y="68" width="130" height="46" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.8"/>
+  <text x="363" y="88" text-anchor="middle" class="h" fill="#312E81">RDFS</text>
+  <text x="363" y="103" text-anchor="middle" class="h" fill="#312E81">Reasoner</text>
+  <line x1="428" y1="91" x2="466" y2="91" stroke="#0F766E" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+
+  <rect x="470" y="62" width="266" height="58" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="484" y="80" class="badge" fill="#0F766E">INFERRED (VALID)</text>
+  <text x="484" y="97" class="mono-sm" font-weight="700">⇒ item:42-1 a store:Outerwear .</text>
+  <text x="484" y="111" class="mono-sm" font-weight="700">⇒ item:42-1 a store:Clothing .</text>
+
+  <!-- Example 2: domain/range -->
+  <rect x="24" y="136" width="232" height="60" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+  <text x="36" y="154" class="badge" fill="#334155">FACT + DOMAIN / RANGE</text>
+  <text x="36" y="170" class="mono-sm">order:42 store:placedBy maria .</text>
+  <text x="36" y="185" class="mono-sm">domain: Order · range: Customer</text>
+
+  <line x1="256" y1="166" x2="294" y2="166" stroke="#4338CA" stroke-width="1.7" marker-end="url(#arr-indigo)"/>
+  <rect x="298" y="143" width="130" height="46" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.8"/>
+  <text x="363" y="163" text-anchor="middle" class="h" fill="#312E81">RDFS</text>
+  <text x="363" y="178" text-anchor="middle" class="h" fill="#312E81">Reasoner</text>
+  <line x1="428" y1="166" x2="466" y2="166" stroke="#0F766E" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+
+  <rect x="470" y="136" width="266" height="60" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="484" y="154" class="badge" fill="#0F766E">INFERRED (VALID)</text>
+  <text x="484" y="171" class="mono-sm" font-weight="700">⇒ order:42 a store:Order .</text>
+  <text x="484" y="186" class="mono-sm" font-weight="700">⇒ customer:maria a store:Customer .</text>
+
+  <!-- Example 3: Gift card trap -->
+  <rect x="24" y="212" width="232" height="60" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.4"/>
+  <text x="36" y="230" class="badge" fill="#BE123C">DIRTY DATA INPUT</text>
+  <text x="36" y="246" class="mono-sm">order:45 store:placedBy</text>
+  <text x="36" y="261" class="mono-sm">         giftcard:GC-7781 .</text>
+
+  <line x1="256" y1="242" x2="294" y2="242" stroke="#BE123C" stroke-width="1.7" marker-end="url(#arr-rose)"/>
+  <rect x="298" y="219" width="130" height="46" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+  <text x="363" y="239" text-anchor="middle" class="h" fill="#92400E">RDFS</text>
+  <text x="363" y="254" text-anchor="middle" class="b-sm" fill="#92400E">No Error!</text>
+  <line x1="428" y1="242" x2="466" y2="242" stroke="#BE123C" stroke-width="1.7" marker-end="url(#arr-rose)"/>
+
+  <rect x="470" y="212" width="266" height="60" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.8"/>
+  <text x="484" y="230" class="badge" fill="#BE123C">NONSENSE CONCLUSION</text>
+  <text x="484" y="247" class="mono-sm" font-weight="700">⇒ giftcard:GC-7781 a store:Customer .</text>
+  <text x="484" y="262" class="b-sm" fill="#881337">Use SHACL (Ch. 8) to catch bad data!</text>
+
+</svg>

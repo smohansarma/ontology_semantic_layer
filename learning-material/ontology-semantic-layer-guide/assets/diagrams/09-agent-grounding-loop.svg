@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" style="max-width:100%;height:auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;">
+<style>
+  text { font-family: 'Inter', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; }
+  .title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+  .subtitle { font-size: 11px; fill: #475569; }
+  .h { font-size: 12.5px; font-weight: 700; fill: #1E293B; }
+  .h-white { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .b { font-size: 11px; fill: #334155; }
+  .b-sm { font-size: 10px; fill: #475569; }
+  .mono { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 10.5px; fill: #0F172A; }
+  .mono-sm { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 9.5px; fill: #1E293B; }
+  .badge { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+</style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#4338CA"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+
+  <text x="24" y="28" class="title">The 5-Step Neurosymbolic AI Agent Grounding Loop</text>
+  <text x="24" y="45" class="subtitle">Skill Step 08 (shot420.jpg) — Probabilistic on the inside, logical guardrails on the outside</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="66" width="430" height="44" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.6"/>
+  <text x="40" y="84" class="badge" fill="#4338CA">STEP 1 · QUESTION (LLM — THE GUESSING PART)</text>
+  <text x="40" y="101" class="b">"Can I just return the jacket?" ("fits like a sleeping bag")</text>
+
+  <line x1="239" y1="110" x2="239" y2="124" stroke="#4338CA" stroke-width="1.6" marker-end="url(#arr-indigo)"/>
+
+  <!-- Step 2 -->
+  <rect x="24" y="126" width="430" height="44" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+  <text x="40" y="144" class="badge" fill="#334155">STEP 2 · TOOL CALL (SPEAKS ONTOLOGY LANGUAGE)</text>
+  <text x="40" y="161" class="mono-sm">returnWindow(item: item:42-1, order: order:42)  # typed: Jacket</text>
+
+  <line x1="239" y1="170" x2="239" y2="184" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <rect x="24" y="186" width="430" height="54" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="40" y="204" class="badge" fill="#0F766E">STEP 3 · ONTOLOGY (RDFS / OWL REASONER)</text>
+  <text x="40" y="220" class="mono-sm">order:42 → winter-1 → item:42-1 (transitive contains)</text>
+  <text x="40" y="233" class="mono-sm">Jacket ⊂ Clothing ⇒ Return within 30 days from delivery</text>
+
+  <line x1="239" y1="240" x2="239" y2="254" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Step 4 -->
+  <rect x="24" y="256" width="430" height="62" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <text x="40" y="274" class="badge" fill="#B45309">STEP 4 · MAPPINGS → DETERMINISTIC SQL</text>
+  <text x="40" y="290" class="b-sm">"delivered" → courier system (shipping.delivered_at), NOT warehouse</text>
+  <text x="40" y="306" class="mono-sm">SELECT s.delivered_at FROM orders o JOIN shipping s ... → 2026-10-23</text>
+
+  <!-- Arrow from Step 4 to Step 5 -->
+  <path d="M 454 286 L 494 286 L 494 185 L 516 185" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Step 5 Receipt Card -->
+  <rect x="520" y="96" width="216" height="190" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <rect x="520" y="96" width="216" height="32" rx="9" fill="#0F172A"/>
+  <text x="628" y="117" text-anchor="middle" class="h-white">STEP 5 · ANSWER + RECEIPT</text>
+
+  <text x="536" y="148" class="h" fill="#0F766E">"Yes · 5 days left to return it"</text>
+  <line x1="536" y1="158" x2="720" y2="158" stroke="#CBD5E1" stroke-dasharray="4,2"/>
+
+  <text x="536" y="176" class="badge" fill="#64748B">AUDITABLE PROVENANCE</text>
+  <text x="536" y="198" class="mono-sm" font-weight="700">rule   </text><text x="594" y="198" class="mono-sm">Clothing · 30 days</text>
+  <text x="536" y="218" class="mono-sm" font-weight="700">dates  </text><text x="594" y="218" class="mono-sm">delivered 25 days ago</text>
+  <text x="536" y="238" class="mono-sm" font-weight="700">tables </text><text x="594" y="238" class="mono-sm">orders, shipping</text>
+  <rect x="534" y="250" width="188" height="24" rx="4" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="542" y="266" class="mono-sm" font-weight="700">answer  5 days left</text>
+
+  <!-- Caveat footer -->
+  <rect x="24" y="328" width="712" height="24" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="380" y="344" text-anchor="middle" class="b-sm">Guardrail reminder (t=34:27): LLMs can still pass a wrong order ID in Step 2 — always validate tool arguments!</text>
+
+</svg>

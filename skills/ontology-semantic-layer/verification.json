@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "verified": false,
+  "attempts": 1,
+  "summary": "Unverifiable-by-execution (0 passed, 0 failed, 0 skipped, 8 unverifiable): conceptual and specification-template workflow with no shipped scripts, no executable tools on per-step allowlists, and no machine postconditions; no secrets or prompt injection found.",
+  "steps": [
+    {
+      "id": "01-define-competency-questions",
+      "outcome": "unverifiable",
+      "detail": "Purely conceptual/design step with no shipped scripts, no executable named in Actions backticks, and no observable machine postcondition.",
+      "repairs": []
+    },
+    {
+      "id": "02-model-graph-hybrid",
+      "outcome": "unverifiable",
+      "detail": "Purely conceptual/design step (top-down expert modeling and bottom-up source review) with no shipped scripts, no executable on the allowlist, and no observable machine postcondition.",
+      "repairs": []
+    },
+    {
+      "id": "03-reuse-shared-vocabularies",
+      "outcome": "unverifiable",
+      "detail": "Purely conceptual/design vocabulary-mapping step (schema.org, FIBO, SNOMED, GS1) with no shipped scripts, no executable on the allowlist, and no observable machine postcondition.",
+      "repairs": []
+    },
+    {
+      "id": "04-encode-rdf-triples-and-iris",
+      "outcome": "unverifiable",
+      "detail": "Specification template only (RDF Turtle/SPARQL); no scripts ship and no SPARQL/RDF engine executable appears on the step's allowlist, so the SELECT query criterion cannot be executed.",
+      "repairs": []
+    },
+    {
+      "id": "05-add-rdfs-classes-and-inference",
+      "outcome": "unverifiable",
+      "detail": "Specification template only (RDFS Turtle); no scripts ship and no RDFS reasoner executable appears on the step's allowlist, so subclass and domain/range inference cannot be executed.",
+      "repairs": []
+    },
+    {
+      "id": "06-add-owl-axioms-and-guard-sameas",
+      "outcome": "unverifiable",
+      "detail": "Specification template only (OWL Turtle); no scripts ship and no OWL reasoner executable appears on the step's allowlist, so axiom evaluation and owl:sameAs/owl:differentFrom behavior cannot be executed.",
+      "repairs": []
+    },
+    {
+      "id": "07-validate-data-with-shacl",
+      "outcome": "unverifiable",
+      "detail": "Specification template only (SHACL Turtle); no scripts ship and no SHACL validator executable appears on the step's allowlist, so closed-world validation and violation reports cannot be executed.",
+      "repairs": []
+    },
+    {
+      "id": "08-ground-agent-with-semantic-layer",
+      "outcome": "unverifiable",
+      "detail": "Architectural/integration specification (LLM tool call, ontology reasoner, SQL mapping, receipt); no scripts, database, SQL engine executable, reasoner, or agent harness ship or appear on the step's allowlist.",
+      "repairs": []
+    }
+  ]
+}

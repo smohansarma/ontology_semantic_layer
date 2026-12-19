@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 315" width="760" height="315" style="max-width:100%;height:auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;">
+<style>
+  text { font-family: 'Inter', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; }
+  .title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+  .subtitle { font-size: 11px; fill: #475569; }
+  .h { font-size: 12.5px; font-weight: 700; fill: #1E293B; }
+  .h-white { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .b { font-size: 11px; fill: #334155; }
+  .b-sm { font-size: 10px; fill: #475569; }
+  .mono { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 10.5px; fill: #0F172A; }
+  .mono-sm { font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 9.5px; fill: #1E293B; }
+  .badge { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+</style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#4338CA"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+
+  <text x="24" y="28" class="title">SHACL Closed-World Validation Flow &amp; Comparison to OWL</text>
+  <text x="24" y="45" class="subtitle">Skill Step 07 (shot355.jpg, shot367.jpg, shot371.jpg)</text>
+
+  <!-- Inputs -->
+  <rect x="24" y="64" width="182" height="62" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.4"/>
+  <text x="36" y="83" class="badge" fill="#334155">STORED DATA GRAPH</text>
+  <text x="36" y="100" class="mono-sm">order:42, 43, 44, 45</text>
+  <text x="36" y="114" class="b-sm">(Checked as-is, raw)</text>
+
+  <rect x="24" y="138" width="182" height="62" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.4"/>
+  <text x="36" y="157" class="badge" fill="#4338CA">SHACL SHAPES GRAPH</text>
+  <text x="36" y="174" class="mono-sm">store:OrderShape</text>
+  <text x="36" y="188" class="mono-sm">store:OrderCustomerShape</text>
+
+  <line x1="206" y1="95" x2="246" y2="122" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="206" y1="169" x2="246" y2="142" stroke="#4338CA" stroke-width="1.5" marker-end="url(#arr-indigo)"/>
+
+  <!-- Validator -->
+  <rect x="250" y="98" width="132" height="68" rx="10" fill="#0F766E" stroke="#115E59" stroke-width="1.8"/>
+  <text x="316" y="124" text-anchor="middle" class="h-white">SHACL</text>
+  <text x="316" y="140" text-anchor="middle" class="h-white">Validator</text>
+  <text x="316" y="155" text-anchor="middle" font-size="9.5" fill="#CCFBF1">Closed World</text>
+
+  <line x1="382" y1="132" x2="418" y2="132" stroke="#BE123C" stroke-width="1.7" marker-end="url(#arr-rose)"/>
+
+  <!-- Report -->
+  <rect x="422" y="64" width="314" height="136" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.6"/>
+  <text x="436" y="83" class="badge" fill="#BE123C">VALIDATION REPORT (4 VIOLATIONS)</text>
+  <text x="436" y="102" class="mono-sm">order:42 · placedBy    · sh:maxCount 1</text>
+  <text x="436" y="118" class="mono-sm">order:43 · placedBy    · sh:minCount 1</text>
+  <text x="436" y="134" class="mono-sm">order:44 · deliveredOn · sh:datatype</text>
+  <text x="436" y="150" class="mono-sm">order:45 · placedBy    · sh:class</text>
+  <line x1="436" y1="160" x2="720" y2="160" stroke="#FDA4AF" stroke-width="1"/>
+  <text x="436" y="176" class="b-sm" fill="#881337">Structured fields for humans or agents:</text>
+  <text x="436" y="191" class="mono-sm" fill="#881337">focusNode · resultPath · value · sourceShape</text>
+
+  <!-- Open vs Closed comparison bar -->
+  <rect x="24" y="218" width="348" height="82" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-dasharray="5,3" stroke-width="1.5"/>
+  <text x="40" y="238" class="badge" fill="#4338CA">OWL · OPEN WORLD (INFERENCE)</text>
+  <text x="40" y="256" class="h" fill="#1E1B4B">Works out new facts</text>
+  <text x="40" y="274" class="b-sm">Missing isn't false — might just be unknown.</text>
+  <text x="40" y="290" class="mono-sm">order:43 (no customer) → no error</text>
+
+  <rect x="388" y="218" width="348" height="82" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="404" y="238" class="badge" fill="#0F766E">SHACL · CLOSED WORLD (VALIDATION)</text>
+  <text x="404" y="256" class="h" fill="#134E4A">Checks the data you have</text>
+  <text x="404" y="274" class="b-sm">If it is not stored, it is a violation.</text>
+  <text x="404" y="290" class="mono-sm">order:43 (no customer) → violation!</text>
+
+</svg>
